@@ -1,0 +1,17 @@
+<header>
+  <h1>Bus Tracking System</h1>
+  <nav>
+    <% if (currentUser) { %>
+      <div class="user-info">
+        <span>Welcome, <%= currentUser.name %> (<%= currentUser.role %>)</span>
+        <a href="/logout" class="btn btn-outline">Logout</a>
+      </div>
+    <% } else { %>
+      <div class="auth-links">
+        <a href="/user/login" class="btn">User Login</a>
+        <a href="/driver/login" class="btn">Driver Login</a>
+        <a href="/admin/login" class="btn">Admin Login</a>
+      </div>
+    <% } %>
+  </nav>
+</header>

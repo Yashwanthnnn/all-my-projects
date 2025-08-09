@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  
+  <main class="dashboard">
+    <h2>Admin Dashboard</h2>
+    
+    <div class="admin-sections">
+      <section class="users-section">
+        <h3>Users</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(user => { %>
+              <tr>
+                <td><%= user.name %></td>
+                <td><%= user.email %></td>
+                <td><%= user.createdAt.toLocaleDateString() %></td>
+                <td>
+                  <form action="/admin/delete-user/<%= user.id %>" method="POST">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </section>
+      
+      <section class="drivers-section">
+        <h3>Drivers</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Bus Number</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% drivers.forEach(driver => { %>
+              <tr>
+                <td><%= driver.name %></td>
+                <td><%= driver.email %></td>
+                <td><%= driver.busNumber %></td>
+                <td><%= driver.createdAt.toLocaleDateString() %></td>
+                <td>
+                  <form action="/admin/delete-driver/<%= driver.id %>" method="POST">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  
+  <%- include('../partials/footer') %>
+</body>
+</html>

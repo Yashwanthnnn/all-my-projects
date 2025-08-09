@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  
+  <main class="auth-container">
+    <div class="auth-form">
+      <h2><i class="fas fa-user-plus"></i> <%= role.charAt(0).toUpperCase() + role.slice(1) %> Signup</h2>
+      
+      <% if (locals.messages && locals.messages.error) { %>
+        <div class="alert alert-error">
+          <i class="fas fa-exclamation-circle"></i> <%= messages.error[0] %>
+        </div>
+      <% } %>
+      <% if (locals.messages && locals.messages.success) { %>
+        <div class="alert alert-success">
+          <i class="fas fa-check-circle"></i> <%= messages.success[0] %>
+        </div>
+      <% } %>
+      
+      <form action="/<%= role %>/signup" method="POST">
+        <div class="form-group">
+          <label for="name"><i class="fas fa-user"></i> Name</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        </div>
+        
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="email" name="email" required placeholder="Enter your email">
+        </div>
+        
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="password" name="password" required placeholder="Create a password">
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+        </div>
+        
+        <% if (role === 'driver') { %>
+          <div class="form-group">
+            <label for="busNumber"><i class="fas fa-bus"></i> Bus Number</label>
+            <input type="text" id="busNumber" name="busNumber" required placeholder="Enter your bus number">
+          </div>
+        <% } %>
+        
+        <button type="submit" class="btn btn-success">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </button>
+      </form>
+      
+      <p class="auth-link">
+        Already have an account? <a href="/<%= role %>/login">Login</a>
+      </p>
+      
+      <p class="auth-link">
+        <a href="/"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </p>
+    </div>
+  </main>
+  
+  <%- include('../partials/footer') %>
+</body>
+</html>

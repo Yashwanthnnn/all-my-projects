@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  
+  <main class="dashboard">
+    <div class="sidebar">
+      <h2>Welcome, <%= driver.name %></h2>
+      
+      <div class="driver-info">
+        <p>Email: <%= driver.email %></p>
+        <p>Bus Number: <%= driver.busNumber %></p>
+        
+        <form id="location-form">
+          <label for="from">From:</label>
+          <input type="text" id="from" required value="<%= bus ? bus.from : '' %>">
+          
+          <label for="to">To:</label>
+          <input type="text" id="to" required value="<%= bus ? bus.to : '' %>">
+          
+          <button type="submit" class="update-button">Update Route</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="main-content">
+      <div id="map"></div>
+    </div>
+  </main>
+  
+  <input type="hidden" id="driver-id" value="<%= driver.id %>">
+  <input type="hidden" id="bus-number" value="<%= driver.busNumber %>">
+  
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/driver.js"></script>
+  
+  <%- include('../partials/footer') %>
+</body>
+</html>
